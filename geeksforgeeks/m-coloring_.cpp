@@ -27,7 +27,6 @@ bool generate(int v,int V, int m ,VVI& adj, VI& color)
         color[v]=i;
         if(generate(v+1,V,m,adj,color))
             return true;
-        color[v]=0;
     }
     return false;
 }
