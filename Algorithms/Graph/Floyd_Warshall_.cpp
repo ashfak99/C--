@@ -61,7 +61,7 @@ int main(int argc, char const *argv[])
         weight[u][v]=w;
     }
     for(int i=0; i<vtx; i++)
-    weight[i][i] = 0;
+        weight[i][i] = 0;
 
     VVI result=floydWarshal(weight);
     printResult(result);
