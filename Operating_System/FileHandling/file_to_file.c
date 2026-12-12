@@ -12,12 +12,12 @@ int main(int argc, char const *argv[])
 {
     int file_descriptor_1, file_descriptor_2, bytes_read;
     char buffer[1024];
-    file_descriptor_1 = open("C:\\Users\\Dell\\C++\\Operating_System\\RR.c++", O_RDONLY);
+    file_descriptor_1 = open("..\\SJF.c++", O_RDONLY);
 
     if(file_descriptor_1==-1)
         file_error();
     
-    file_descriptor_2 = open("C:\\Users\\Dell\\C++\\Operating_System\\FileHandling\\output.txt",O_WRONLY | O_CREAT , 00057);
+    file_descriptor_2 = open("output.txt",O_WRONLY | O_CREAT , 00057);
 
     if(file_descriptor_2==-1)
         file_error();

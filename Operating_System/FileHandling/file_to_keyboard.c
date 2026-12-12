@@ -1,7 +1,5 @@
 #include<stdio.h>
 #include<stdlib.h>
-#include<unistd.h>
-#include<string.h>
 #include<fcntl.h>
 
 int main()
@@ -9,16 +7,16 @@ int main()
     int pipe_file_descriptor[2], pipe_file_descriptor_, file_descriptor;
     char *c, *d;
 
-    pipe_file_descriptor_ = pipe(pipe_file_descriptor);
+    pipe_file_descriptor_ = _pipe(pipe_file_descriptor,256,O_BINARY);
     if (pipe_file_descriptor_ == -1)
     {
-        printf("Errir");
+        printf("Error");
         exit(1);
     }
 
     c=d=(char*)malloc(sizeof(char));
 
-    file_descriptor = open("C:\\Users\\Dell\\C++\\Operating_System\\FileHandling\\output.txt", O_WRONLY | O_CREAT, 00777);
+    file_descriptor = open("output.txt", O_WRONLY | O_CREAT, 00777);
 
     scanf("%c",c);
     while (*c != '#')

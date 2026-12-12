@@ -13,7 +13,7 @@ int main(int argc, char const *argv[])
     int file_descriptor, byte_reads;
     char buffer[1024];
 
-    file_descriptor=open("C:\\Users\\Dell\\C++\\Operating_System\\FCFS.c++", O_RDONLY);
+    file_descriptor=open("..\\FCFS.c++", O_RDONLY);
 
     if(file_descriptor == -1)
         file_error();
