@@ -1,5 +1,6 @@
 #include<iostream>
 #include<vector>
+#include<climits>
 using namespace std;
 
 #define VI vector<int>
@@ -142,6 +143,43 @@ class Sorting
         mergeSt(arr,mid+1,high);
         merge(arr,low,mid,high);
     }
+
+    void countingSortRadix(VI& arr, int exp)
+    {
+        int n=arr.size();
+
+        VI count(10,0);
+
+        for(int i=0; i<n; i++)
+        {
+            int digit=(arr[i]/exp)%10;
+            count[digit]++;
+        }
+
+        for(int i=1; i<10; i++)
+            count[i]+=count[i-1];
+        
+        VI result(n);
+        for(int i=n-1; i>=0; i--)
+        {
+            int digit=(arr[i]/exp)%10;
+            result[count[digit]-1]=arr[i];
+            count[digit]--;
+        }
+
+        for(int i=0; i<n; i++)
+            arr[i]=result[i];
+    }
+
+    int findMaxElement(VI& nums)
+    {
+        int x=INT_MIN;
+        for(int &n : nums)
+            if(n>x)
+                x=n;
+        return x;
+    }
+
   public:
     VI bubbleSort(VI& target)
     {
@@ -226,6 +264,36 @@ class Sorting
         return result;
     }
 
+    VI countingSort_prefix(VI& nums, int range)
+    {
+        int n = nums.size()-1;
+        VI count(range+1,0);
+
+        for(int i=0; i<=n; i++)
+            count[nums[i]]++;
+        
+        for(int i=1; i<=range; i++)
+            count[i]+=count[i-1];
+        
+        VI result(n+1);
+        for(int i=n; i>=0; i--)
+        {
+            result[count[nums[i]]-1]=nums[i];
+            count[nums[i]]--;
+        }
+        return result;
+    }
+
+    VI radixSort(VI& nums)
+    {
+        VI result=nums;
+        int exp = findMaxElement(result);
+        for(int i=1; exp/i >0; i*=10)
+            countingSortRadix(result,i);
+        
+        return result;
+    }
+
     void print(string name, VI& nums)
     {
         cout<<"\n\t\t"<<name<<"\n";
@@ -277,5 +345,11 @@ int main(int argc, char const *argv[])
 
     VI count_sort = st.countingSort(nums2,5);
     st.print("Counting Sort",count_sort);
+
+    VI count_sort_prefix = st.countingSort_prefix(nums2,5);
+    st.print("Counting sort prefix", count_sort_prefix);
+
+    VI radix_sort = st.radixSort(nums2);
+    st.print("Radix Sort",radix_sort);
     return 0;
 }
