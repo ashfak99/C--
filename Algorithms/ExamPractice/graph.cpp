@@ -4,10 +4,16 @@
 
 using namespace std;
 
-#define VVI vector<vector<int>>
-#define VB vector<bool>
-#define VI vector<int>
-#define QI queue<int>
+const int INF=1e9;
+
+using VVI = vector<vector<int>>;
+using VB = vector<bool>;
+using VI = vector<int>;
+using QI = queue<int>;
+using PI = pair<int,int>;
+using VVPI = vector<vector<PI>>;
+using VPI = vector<PI>;
+using VVVI = vector<vector<vector<int>>>;
 
 class Graph{
     void _dfs(VVI& adj, VB& visited, int start, VI& result)
@@ -58,6 +64,64 @@ public:
         for(int n:nums)
             cout<<n<<" ";
     }
+
+    void print(string name,VPI nums)
+    {
+        cout<<"\n\t"<<name<<" : ";
+        for(PI n:nums)
+            cout<<n.first<<"-"<<n.second<<"-->>";
+    }
+
+    int primsAlgorithm(VVPI& adj, VPI& result)
+    {
+        int n=adj.size();
+        priority_queue<PI, vector<PI>, greater<PI>> pq;
+        pq.push({0,0});
+        VB visited(n,false);
+        int sum=0;
+        while (!pq.empty())
+        {
+            PI p = pq.top();
+            pq.pop();
+            int u=p.second;
+            int w=p.first;
+            if(visited[u])
+                continue;
+            visited[u]=true;
+            sum+=w;
+
+            if(u!=0 || w!=0)
+                result.push_back({u,w});
+            for(PI& temp : adj[u])
+            {
+                int v = temp.second;
+                int vw = temp.first;
+                if(!visited[v])
+                    pq.push({vw,v});
+            }
+        }
+        return sum;
+    }
+
+    VVI floydWarshall(VVI& weight)
+    {
+        int n = weight.size();
+        VVVI d(n+1,VVI(n,VI(n,0)));
+
+        for(int i=0; i<n; i++)
+            for(int j=0; j<n; j++)
+                d[0][i][j]=weight[i][j];
+        
+        for(int k=0; k<n; k++)
+            for(int i=0; i<n; i++)
+                for(int j=0; j<n; j++)
+                    if(d[k][i][k]<INF && d[k][k][j]<INF && (d[k][i][k] + d[k][k][j]) < d[k][i][j])
+                        d[k+1][i][j]=d[k][i][k] + d[k][k][j];
+                    else
+                        d[k+1][i][j]=d[k][i][j];
+        
+        return d[n];
+    }
 };
 
 int main(int argc, char const *argv[])
@@ -68,12 +132,15 @@ int main(int argc, char const *argv[])
     cin>>vtx>>edge;
 
     VVI adj(vtx);
+    VVPI weightedAdj(vtx);
     for (int i = 0; i < edge; i++)
     {
-        int u,v;
-        cin>>u>>v;
+        int u,v,w;
+        cin>>u>>v>>w;
         adj[u].push_back(v);
         adj[v].push_back(u);
+        weightedAdj[u].push_back({w,v});
+        weightedAdj[v].push_back({w,u});
     }
 
     Graph g;
@@ -83,5 +150,11 @@ int main(int argc, char const *argv[])
 
     VI dfs_result=g.dfs(adj);
     g.print("DFS",dfs_result);
+
+    VPI result;
+    int mst = g.primsAlgorithm(weightedAdj,result);
+    cout<<"\n\tMst : "<<mst;
+    g.print("Prim's Algorithm",result);
+    
     return 0;
 }
