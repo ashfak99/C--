@@ -67,7 +67,7 @@ int main()
 
     matrix_chain_multiplication(n, p, m, s);
 
-    cout << "\nMinimum number of multiplication : " << m[1][n] << "\n";
+    cout << "\nMinimum number of multiplication : " << m[1][n-1] << "\n";
     cout << "Optimal multiplication sequence : ";
     print_sequence(s, 1, n);
     cout << "\n\n";
