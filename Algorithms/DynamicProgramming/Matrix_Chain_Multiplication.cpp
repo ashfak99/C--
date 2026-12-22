@@ -51,12 +51,14 @@ void print_matrix(const vector<vector<int>>& mat, int n)
 
 int main()
 {
+    freopen("input.txt","r",stdin);
+    freopen("output.txt","w",stdout);
     int n;
-    cout << "Please enter the number of matrices : ";
+    //cout << "Please enter the number of matrices : ";
     cin >> n;
 
     vector<int> p(n + 1);
-    cout << "Enter the dimensions of matrices : ";
+    //cout << "Enter the dimensions of matrices : ";
     for (int i = 0; i <= n; ++i)
         cin >> p[i];
 
